@@ -4,6 +4,10 @@ Prism Geo is the one place in Prism that turns a position into a grid cell and m
 
 **coordinates in → cell out → coordinates forgotten**
 
+## Target Prism boundary (migration plan)
+
+The [canonical Prism ecosystem contract](https://github.com/aiaiaiai-org/prism/blob/master/docs/ecosystem.md) assigns external observations and authenticated client requests to Signal, orchestration and cross-component communication to Hub, and outbound publishing to Publish. Prism Geo remains a pure, bounded positional primitive: cell parsing, geometry and distance carry no identity, route, consent, persistence or publication semantics. In-process library use and the narrow validation CLI are permitted local composition, not network calls between sibling Prism services. Any remotely coordinated Geo operation enters through Hub and returns its result to Hub; Geo does not call Signal, Porter, Publish, AIS, or operational state itself. No publishing credentials enter Geo. This is an architectural target, not a new runtime or a claim that a migration has shipped.
+
 ## What Prism Geo owns
 
 - the grid: H3 at one resolution that the caller names;
